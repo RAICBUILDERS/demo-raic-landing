@@ -1,0 +1,7 @@
+{
+  "name": "RAIC Builders - Investimento Inteligente",
+  "description": "Landing page de alta conversão para investimentos em incorporação imobiliária com tecnologia robótica.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
