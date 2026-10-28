@@ -13,6 +13,9 @@ import {
   Coins,
   Globe,
   Instagram,
+  Facebook,
+  Linkedin,
+  Youtube,
   LayoutDashboard,
   MapPin,
   Play,
@@ -29,7 +32,7 @@ import {
   ChevronDown,
   Star
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
 export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -1472,10 +1475,16 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-12">
             <div className="flex flex-col items-center md:items-start gap-6">
-              <div className="flex items-center gap-3">
-                <img src="./LOGO_RAIC.png" alt="Logo RAIC" className="w-10 h-10 object-contain rounded-xl overflow-hidden" referrerPolicy="no-referrer" />
-                <span className="font-display font-black text-2xl tracking-tighter text-white">RAIC BUILDERS</span>
-              </div>
+              <a
+                href="https://www.raicbuilders.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 group transition-transform hover:scale-105"
+                title="Acessar raicbuilders.com"
+              >
+                <img src="./LOGO_RAIC.png" alt="Logo RAIC" className="w-10 h-10 object-contain rounded-xl overflow-hidden group-hover:ring-2 group-hover:ring-brand-green/50 transition-all" referrerPolicy="no-referrer" />
+                <span className="font-display font-black text-2xl tracking-tighter text-white group-hover:text-brand-green transition-colors">RAIC BUILDERS</span>
+              </a>
               <p className="text-white/30 text-sm max-w-xs text-center md:text-left leading-relaxed">
                 Transformando a construção civil através da robótica e inteligência artificial.
               </p>
@@ -1490,12 +1499,75 @@ export default function App() {
 
             <div className="flex flex-col items-center md:items-end gap-6">
               <div className="text-white/20 text-[10px] uppercase tracking-[0.3em] font-bold mb-2">Social</div>
-              <div className="flex gap-4">
-                <a href="#" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-500">
-                  <Globe className="text-white group-hover:text-black w-5 h-5 transition-colors" />
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {/* 1. Instagram */}
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Instagram"
+                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-300"
+                >
+                  <Instagram className="text-white group-hover:text-black w-5 h-5 transition-colors" />
                 </a>
-                <a href="#" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-500">
-                  <Users className="text-white group-hover:text-black w-5 h-5 transition-colors" />
+
+                {/* 2. WhatsApp */}
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="WhatsApp"
+                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-300"
+                >
+                  <svg className="w-5 h-5 fill-current text-white group-hover:text-black transition-colors" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.587 1.954.918 3.208.918 3.179 0 5.767-2.587 5.767-5.766.001-3.187-2.575-5.77-5.767-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.693.072-2.18-.544-1.898-.787-3.125-2.73-3.22-2.856-.095-.127-.773-1.029-.773-1.963 0-.933.489-1.393.664-1.583.174-.191.38-.239.507-.239.127 0 .253.002.363.007.117.006.273-.044.427.327.158.38.539 1.314.587 1.409.047.095.079.207.016.333-.063.127-.095.206-.19.317-.095.111-.2.247-.286.333-.095.095-.194.198-.083.389.111.19.493.813 1.059 1.317.729.648 1.344.85 1.534.945.191.095.302.079.413-.047.111-.127.476-.555.603-.745.127-.19.254-.158.428-.095.174.063 1.111.524 1.301.619.19.095.317.143.364.222.048.079.048.459-.096.864zM12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.661 1.442 5.176L2 22l4.981-1.306A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.182c-1.63 0-3.14-.492-4.401-1.336l-.316-.21-2.962.777.791-2.887-.231-.368A8.146 8.146 0 013.818 12c0-4.512 3.67-8.182 8.182-8.182 4.512 0 8.182 3.67 8.182 8.182 0 4.512-3.67 8.182-8.182 8.182z"/>
+                  </svg>
+                </a>
+
+                {/* 3. LinkedIn */}
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="LinkedIn"
+                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-300"
+                >
+                  <Linkedin className="text-white group-hover:text-black w-5 h-5 transition-colors" />
+                </a>
+
+                {/* 4. YouTube */}
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="YouTube"
+                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-300"
+                >
+                  <Youtube className="text-white group-hover:text-black w-5 h-5 transition-colors" />
+                </a>
+
+                {/* 5. Facebook */}
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Facebook"
+                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-300"
+                >
+                  <Facebook className="text-white group-hover:text-black w-5 h-5 transition-colors" />
+                </a>
+
+                {/* 6. X (Twitter) */}
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="X (Twitter)"
+                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-green hover:border-brand-green group transition-all duration-300"
+                >
+                  <svg className="w-4 h-4 fill-current text-white group-hover:text-black transition-colors" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
                 </a>
               </div>
             </div>
