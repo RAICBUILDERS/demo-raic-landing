@@ -73,7 +73,7 @@ export default function App() {
       const referrer = document.referrer || '';
       const paginaOrigem = window.location.href;
 
-      const GOOGLE_SHEETS_WEBHOOK_URL = (import.meta as any).env?.VITE_GOOGLE_SHEETS_URL || "https://script.google.com/macros/s/AKfycbwvQg5eRsuqr-Vj8wemDZuVbxX9SU2BlPAJ_REZGYYsU7_xyoxNHA_5W7CkjE1v9zGi/exec";
+      const GOOGLE_SHEETS_WEBHOOK_URL = (import.meta as any).env?.VITE_GOOGLE_SHEETS_URL || "https://script.google.com/macros/s/AKfycbyFFZoaqOS1Q0s3JE559CXodD8eJB7IP2ifWnn2oVERAHxkQYXnce6VKYWwPDmjST5N5g/exec";
 
       // Envia os dados para a Planilha do Google Sheets
       if (GOOGLE_SHEETS_WEBHOOK_URL && GOOGLE_SHEETS_WEBHOOK_URL !== "SUA_URL_DO_APPS_SCRIPT_AQUI") {
