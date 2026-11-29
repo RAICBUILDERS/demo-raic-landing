@@ -1,22 +1,357 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Robô Construtor</title>
-    <link rel="icon" type="image/png" href="./favicon_2.png" />
-    <link rel="shortcut icon" href="./favicon_2.png" />
-    <link rel="apple-touch-icon" href="./favicon_2.png" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-      (function() {
-        emailjs.init("gJQfGKwG8SSduULrc");
-      })();
-    </script>
-  </body>
-</html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robô Construtor | RAIC Builders</title>
+<meta name="description" content="Paredes de concreto armado moldadas por robô em até 24 horas. Menos prazo, menos mão de obra e custo previsível para construtoras, incorporadoras e prefeituras.">
+<meta name="theme-color" content="#2A3140">
+<meta property="og:title" content="Robô Construtor | RAIC Builders">
+<meta property="og:description" content="Paredes prontas em 24 horas, não em 45 dias. Agende uma apresentação do robô construtor da RAIC.">
+<meta property="og:type" content="website">
+<!-- Idioma: 1ª visita com navegador em inglês vai para en/ (mantém UTM e #âncora). A escolha no seletor PT|EN (raic_lang) tem prioridade. Rastreadores não são redirecionados.
+     TODO publicação: adicionar <link rel="alternate" hreflang="pt-BR|en|x-default"> com URLs absolutas do domínio final. -->
+<script>
+(function(){try{
+  if(localStorage.getItem("raic_lang"))return;
+  if(/bot|crawl|spider|slurp|facebookexternalhit|lighthouse/i.test(navigator.userAgent))return;
+  var l=((navigator.languages&&navigator.languages[0])||navigator.language||"pt").toLowerCase();
+  if(l.indexOf("en")===0)location.replace("en/index.html"+location.search+location.hash);
+}catch(e){}})();
+</script>
+<link rel="icon" type="image/png" href="assets/images/logo/logo-robo-construtor.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- GTM: colar aqui o snippet do GTM-542MMSL ao publicar -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"RAIC Builders","telephone":"+55 13 99179-8141","address":{"@type":"PostalAddress","streetAddress":"Avenida Doutor Altino Bondesan, 500, Sala 103, Eugênio de Melo","addressLocality":"São José dos Campos","addressRegion":"SP","postalCode":"12247-016","addressCountry":"BR"}}
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#contato">Ir para o formulário</a>
 
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Robô Construtor, início"><img src="assets/images/logo/logo-robo-construtor.png" alt="Robô Construtor" width="394" height="320"></a>
+    <nav class="links" aria-label="Seções">
+      <a href="#como">Tecnologia</a>
+      <a href="#publicos">Para quem</a>
+      <a href="#prova">Resultados</a>
+      <a href="#modelo">Como participar</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <div class="hdr-end">
+      <nav class="lang" aria-label="Idioma"><b aria-current="true">PT</b><a href="en/index.html" hreflang="en" lang="en" data-lang="en" data-ev="lang_switch_en">EN</a></nav>
+      <a class="btn sm" href="#contato" data-ev="cta_header">Agendar apresentação</a>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <figure class="hero-bg"><img src="assets/images/hero/hero-robo-por-do-sol.jpg" alt="Robô construtor RAIC sobre um módulo de concreto em obra, ao pôr do sol" width="1400" height="788" fetchpriority="high"></figure>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Robô construtor de concreto armado · Brasil</span>
+      <h1>Paredes prontas em <em>24 horas</em>, não em 45 dias.</h1>
+      <p class="lead">Mão de obra escassa? O Robô Construtor produz todas as paredes de uma casa de uma só vez, direto no lote. Acelere suas entregas, reduza custos e aumente sua margem de lucro.</p>
+      <a class="launch" href="#contato" data-ev="cta_lancamento">Conheça nosso próximo lançamento <span aria-hidden="true">→</span></a>
+      <div class="cta-row">
+        <a class="btn" href="#contato" data-ev="cta_hero">Agendar apresentação</a>
+        <a class="btn ghost" id="wa-hero" href="#" target="_blank" rel="noopener" data-ev="whatsapp_hero">Falar no WhatsApp</a>
+      </div>
+      <p class="micro">Resposta comercial em até 1 dia útil · Parque Tecnológico de São José dos Campos (SP)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. NÚMEROS + CREDENCIAIS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="nums">
+      <div class="num"><strong>24<small>h</small></strong><span>para erguer as paredes de uma casa</span><span class="vs">vs. ~45 dias no método tradicional</span></div>
+      <div class="num"><strong>−20<small>%</small></strong><span>de custo de obra</span><span class="vs">Referência Casa Xingu 56</span></div>
+      <div class="num"><strong>−50<small>%</small></strong><span>de mão de obra no canteiro</span><span class="vs">Referência Casa Xingu 56</span></div>
+      <div class="num"><strong>12<small>ton.</small></strong><span>robô modular, transportado em carreta</span><span class="vs">Casas de 44 m² a 120 m²</span></div>
+    </div>
+    <p class="footnote">Resultados de projetos de referência da RAIC. Prazo e custo variam conforme projeto, solo, clima e logística.</p>
+    <div class="trust" aria-label="Credenciais">
+      <span class="eyebrow">Credenciais</span>
+      <span class="chip">Casa financiada pela Caixa</span>
+      <span class="chip">ISO 9001</span>
+      <span class="chip">PBQP-H nível A</span>
+      <span class="chip">Patente concedida pelo INPI</span>
+      <span class="chip">FINEP</span>
+      <span class="chip">SENAI Smart Factory</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMO FUNCIONA -->
+<section class="band" id="como" style="margin-top:clamp(64px,9vw,120px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Tecnologia</p>
+      <h2>Construção integral das paredes. Não é impressão em 3D</h2>
+      <p>O Robô Construtor posiciona as fôrmas e injeta o concreto, produzindo simultaneamente todas as paredes maciças com malha de aço. O resultado é uma casa com as paredes concluídas e com as instalações hidráulicas /elétricas embutidas.</p>
+    </div>
+    <div class="stages">
+      <article class="stage">
+        <img src="assets/images/process/etapa-1-radier.jpg" alt="Radier de concreto pronto para receber o robô" width="392" height="383">
+        <div class="stage-body"><span class="t">ETAPA 1 · DIA 0</span><h3>Projeto e radier</h3><p>A RAIC fornece o projeto, prepara a fundação e planeja a logística do robô até o terreno.</p></div>
+      </article>
+      <article class="stage hl">
+        <img src="assets/images/process/etapa-2-robo-montado-operadores.jpg" alt="Robô RAIC montado sobre o módulo, com dois operadores" width="392" height="383">
+        <div class="stage-body"><span class="t">ETAPA 2 · EM ATÉ 24 H</span><h3>Robô molda as paredes</h3><p>Chega em carreta, é montado no canteiro e injeta o concreto armado nas fôrmas, com hidráulica e elétrica já embutidas.</p></div>
+      </article>
+      <article class="stage">
+        <img src="assets/images/process/etapa-3-paredes-desformadas.jpg" alt="Paredes de concreto prontas após a desforma" width="392" height="383">
+        <div class="stage-body"><span class="t">ETAPA 3 · DESFORMA</span><h3>Desforma e movimentação</h3><p>O molde abre, a parede está pronta e o Robô Construtor segue para o próximo terreno.</p></div>
+      </article>
+      <article class="stage">
+        <img src="assets/images/process/etapa-4-casa-pronta.jpg" alt="Casa pronta, com cobertura e esquadrias" width="392" height="383">
+        <div class="stage-body"><span class="t">ETAPA 4 · ENTREGA</span><h3>Acabamento e vistoria</h3><p>Cobertura e esquadrias seguem em ritmo normal, mas os acabamentos são mais ágeis pela qualidade das paredes, com a casa pronta e inspecionável.</p></div>
+      </article>
+    </div>
+    <div class="como-fig">
+      <figure class="ph"><img src="assets/images/robot/robo-vista-frontal-formas.jpg" alt="Vista frontal do robô RAIC com fôrmas sobre o módulo de concreto" width="1300" height="1010"></figure>
+      <div class="como-info">
+        <div class="blk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M10 12h4"/></svg></span><div><span class="tag">01 · ESTRUTURA</span><h3>Fôrmas de EcoPainéis</h3><p>O Robô Construtor se desloca até o lote, fecha as <strong>fôrmas/moldes</strong> sobre a <strong>armação de malhas</strong> e recebe o concreto. Quando as fôrmas abrem, as paredes estão prontas e o robô segue para o próximo lote.</p></div></div>
+        <div class="blk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><div><span class="tag">02 · TECNOLOGIA</span><h3>Sistema Mecatrônico</h3><p>Integra mecanismos <strong>eletro-hidráulicos</strong>, motores e <strong>controles automatizados</strong> para executar os movimentos, abertura, fechamento e deslocamento do Robô Construtor.</p></div></div>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>Tipologias</b><span>casas de 56 m² a 120 m²</span></div>
+      <div class="spec"><b>Controle remoto</b><span>Direção, tração, elevação e articulação</span></div>
+      <div class="spec"><b>Modular</b><span>desmonta em partes</span></div>
+      <div class="spec"><b>Carreta</b><span>transporte rodoviário</span></div>
+    </div>
+    <div class="compare">
+      <table>
+        <thead><tr><th></th><th>Alvenaria tradicional</th><th>Impressão 3D</th><th>Robô RAIC</th></tr></thead>
+        <tbody>
+          <tr><td>Estrutura</td><td>Blocos + pilares</td><td>Camadas de argamassa</td><td class="us">Concreto armado moldado</td></tr>
+          <tr><td>Prazo das paredes</td><td>~45 dias</td><td>Dias a semanas</td><td class="us">Até 24 horas</td></tr>
+          <tr><td>Mão de obra no canteiro</td><td>Alta</td><td>Média</td><td class="us">Reduzida</td></tr>
+          <tr><td>Mobilidade</td><td>Manual</td><td>Baixa</td><td class="us">Alta</td></tr>
+          <tr><td>Emboço / Reboco</td><td>Sim</td><td>Sim</td><td class="us">Não</td></tr>
+          <tr><td>Instalações</td><td>Quebra de parede</td><td>Adaptadas depois</td><td class="us">Embutidas no molde</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cta-row" style="margin-top:44px"><a class="btn" href="#contato" data-ev="cta_como">Ver o robô em operação</a></div>
+  </div>
+</section>
+
+<section class="banner" aria-label="Robô RAIC em obra residencial">
+  <div class="wrap"><figure class="ph"><img src="assets/images/hero/banner-robo-quatro-angulos.jpg" alt="Robô RAIC em um canteiro ao lado de casas, ao entardecer, em quatro ângulos" width="1672" height="941"></figure></div>
+</section>
+
+<!-- 4. PARA QUEM -->
+<section id="publicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Para quem</p>
+      <h2>Escolha o seu tipo de projeto</h2>
+      <p>Cada perfil tem uma conversa comercial diferente. Escolha o seu e receba uma proposta no formato certo.</p>
+    </div>
+    <div class="aud">
+      <article class="card">
+        <h3>Construtoras</h3>
+        <p>Ganhe prazo e previsibilidade em obras repetitivas.</p>
+        <ul><li>Ciclo de obra mais curto</li><li>Menos dependência de equipe</li><li>Menos retrabalho e desperdício</li></ul>
+        <a class="btn" href="#contato" data-perfil="Construtora" data-ev="cta_construtora">Quero uma proposta</a>
+      </article>
+      <article class="card">
+        <h3>Incorporadoras</h3>
+        <p>Antecipe a entrega e o fluxo de caixa dos empreendimentos.</p>
+        <ul><li>Do lançamento à entrega, mais rápido</li><li>Custo previsível por unidade</li><li>Padrão construtivo repetível</li></ul>
+        <a class="btn" href="#contato" data-perfil="Incorporadora" data-ev="cta_incorporadora">Quero uma proposta</a>
+      </article>
+      <article class="card">
+        <h3>Prefeituras e habitação social</h3>
+        <p>Entregue mais moradias com mais velocidade e controle.</p>
+        <ul><li>Escala para programas habitacionais</li><li>Padrão compatível com financiamento</li><li>Prestação de contas simples</li></ul>
+        <a class="btn" href="#contato" data-perfil="Prefeitura / habitação social" data-ev="cta_prefeitura">Quero uma proposta</a>
+      </article>
+      <article class="card">
+        <h3>Loteadoras</h3>
+        <p>Transforme lotes em casas com mais velocidade e padrão.</p>
+        <ul><li>Casas de 56 m² a 120 m² direto no lote</li><li>Padrão construtivo repetível</li><li>Mais valor agregado a cada lote</li></ul>
+        <a class="btn" href="#contato" data-perfil="Loteadora" data-ev="cta_loteadora">Quero uma proposta</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PROVA -->
+<section id="prova" class="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Resultados e credenciais</p>
+      <h2>Validação Técnica e Comercial</h2>
+      <p>Casa financiada, vistoriada e de pé. Tecnologia com patente, certificações e apoio de instituições de pesquisa e fomento.</p>
+    </div>
+    <div class="proof-grid">
+      <div>
+        <div class="milestones">
+          <div class="ms"><time>COMERCIAL</time><div><b>Casa financiada pela Caixa Econômica</b><span>Casa de R$ 250 mil por R$ 180 mil: veja como o professor Cleiton economizou no <a href="https://www.youtube.com/watch?v=qX0hcnQB_CU&amp;t=167s" target="_blank" rel="noopener">link da reportagem</a>.</span></div></div>
+          <div class="ms"><time>TÉCNICA</time><div><b>Casa aprovada pela engenharia da Caixa Econômica.</b></div></div>
+          <div class="ms"><time>2026</time><div><b>Patente concedida pelo INPI</b><span>Primeiro Robô Construtor de grande porte do mundo</span></div></div>
+          <div class="ms"><time>APOIO</time><div><b>FINEP e SENAI Smart Factory</b><span>Fomento à inovação e desenvolvimento industrial.</span></div></div>
+          <div class="ms"><time>PIT - SJC</time><div><b>Residente no Parque de Inovação Tecnológica de São José dos Campos</b><span>Tecnologia disruptiva no maior Parque Tecnológico da América Latina</span></div></div>
+        </div>
+        <div class="badges"><span class="badge">ISO 9001</span><span class="badge">PBQP-H nível A</span><span class="badge">Patente INPI</span></div>
+      </div>
+      <div>
+        <figure class="ph real"><img src="assets/images/applications/parede-concreto-aparente-interior.jpg" alt="Parede de concreto aparente moldada pelo Robô Construtor e interior da casa com acabamento pronto" width="1200" height="984"></figure>
+        <blockquote class="quote">O acabamento impecável desta parede mostra por que a precisão robótica dos nossos EcoPainéis supera o padrão tradicional.</blockquote>
+      </div>
+    </div>
+    <div class="gallery" role="group" aria-label="Imagens da casa">
+      <figure class="g g1"><img src="assets/images/applications/casa-xingu-56-fachada.jpg" alt="Fachada da casa, com cobertura de telha cerâmica e porta de vidro" width="1184" height="864"><figcaption>01 · Fachada</figcaption></figure>
+      <figure class="g"><img src="assets/images/applications/casa-xingu-56-sala.jpg" alt="Sala de estar e jantar integradas, com porta de vidro para a garagem" width="900" height="600"><figcaption>02 · Sala</figcaption></figure>
+      <figure class="g"><img src="assets/images/applications/casa-xingu-56-quarto.jpg" alt="Quarto da casa, com cama de casal e janela" width="900" height="600"><figcaption>03 · Quarto</figcaption></figure>
+    </div>
+    <p class="gal-note">Casa Xingu 56</p>
+    <div class="partners" aria-label="Parceiros">
+      <span class="plabel">Parceiros</span>
+      <span class="pt" data-logo="votorantim">Votorantim</span>
+      <span class="pt" data-logo="salatini">Salatini</span>
+      <span class="pt" data-logo="atimaky">Atimaky</span>
+      <span class="pt" data-logo="barbi">Barbi</span>
+      <span class="pt" data-logo="camargo-quimica">Camargo Química</span>
+      <span class="pt" data-logo="raic">RAIC Builders</span>
+      <span class="pt" data-logo="caixa-aqui">Caixa Aqui</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MODELO -->
+<section id="modelo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Como participar</p>
+      <h2>Três formas de lucrar com o Robô</h2>
+      <p>Escolha entre ter o seu robô, investir na fábrica ou fazer parceria.</p>
+    </div>
+    <div class="models">
+      <article class="model">
+        <span class="for">Para quem constrói</span>
+        <h3>Venda do robô</h3>
+        <p>Tenha um robô exclusivo na sua construtora ou opere em grupo na sua região.</p>
+        <span class="price">Sob consulta</span>
+        <a class="btn" href="#contato" data-ev="cta_modelo_robo">Solicitar a proposta</a>
+      </article>
+      <article class="model hl">
+        <span class="for">Para investidores</span>
+        <h3>Fábrica de Robôs</h3>
+        <p>Invista na ampliação da nossa indústria robótica e usufrua das vantagens de quem chega primeiro.</p>
+        <span class="price">Sob consulta</span>
+        <a class="btn" href="#contato" data-perfil="Investidor / parceiro" data-ev="cta_modelo_fabrica">Solicitar proposta</a>
+      </article>
+      <article class="model">
+        <span class="for">Para grandes programas</span>
+        <h3>Parceria</h3>
+        <p>Desenvolvimento conjunto de empreendimentos privados ou governamentais. Construtoras/Incorporadoras, Loteadoras e Prefeituras.</p>
+        <span class="price">Modelo sob medida</span>
+        <a class="btn" href="#contato" data-perfil="Investidor / parceiro" data-ev="cta_modelo_parceria">Solicitar proposta</a>
+      </article>
+    </div>
+    
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section id="faq" class="faq-wrap">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Perguntas frequentes</p><h2>O que costumam perguntar antes de fechar</h2></div>
+    <div class="faq-grid">
+      <div class="faq">
+        <details><summary>E as instalações hidráulica e elétrica?</summary><p>Os kits hidráulico e elétrico vêm prontos de fábrica e são posicionados no molde antes da injeção do concreto. Isso evita quebrar a parede depois.</p></details>
+        <details><summary>As paredes têm malha de aço dentro do concreto?</summary><p>Sim. O Robô Construtor produz as paredes com malha de aço dentro do concreto, o que as torna paredes de concreto armado. Elas ficam muito seguras e resistentes, e derrubá-las, se for preciso, é bem difícil.</p></details>
+        <details><summary>A casa segue as normas técnicas brasileiras?</summary><p>O sistema é de concreto armado moldado. A RAIC possui ISO 9001 e PBQP-H nível A. ABNT NBR 16055 (Parede de concreto moldada no local) e ABNT NBR 15575 (Desempenho).</p></details>
+        <details><summary>Dá para financiar?</summary><p>Sim. A Caixa Econômica financia casas construídas pelo Robô Construtor, com vistoria aprovada.</p></details>
+        <details><summary>Qual é a garantia estrutural?</summary><p>A casa tem a garantia estrutural de mercado, a mesma exigida pelo SINDUSCON.</p></details>
+        <details><summary>Qual o prazo real de uma obra?</summary><p>As paredes de uma casa são moldadas em até 24 horas. O prazo total depende de fundação, cobertura, acabamento e licenças. Envie seu projeto e recebemos um cronograma.</p></details>
+        <details><summary>O robô precisa de operador especializado?</summary><p>A RAIC oferece treinamento, suporte técnico e equipe própria para operar o Robô.</p></details>
+        <details><summary>Em quais regiões vocês atendem?</summary><p>O robô é modular e viaja em carreta. Cada caso deve ser estudado para definir a viabilidade de levarmos o Robô Construtor.</p></details>
+        <details><summary>É possível investir no Robô Construtor?</summary><p>Sim. Você pode adquirir o robô de forma exclusiva, participar de grupos de operação regional (SCP) ou investir na ampliação da nossa fábrica de robôs. Solicite uma proposta.</p></details>
+      </div>
+      <figure class="ph"><img src="assets/images/applications/engenheiro-tablet-ao-lado-do-robo.jpg" alt="Engenheiro em obra segurando um tablet com a planta da casa, ao lado do Robô Construtor" width="896" height="1200"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTATO -->
+<section class="band" id="contato">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Fale com a RAIC</p>
+      <h2>Veja o robô em ação no seu projeto</h2>
+      <p class="lede">Conte o que você pretende construir. A equipe comercial responde com data de reunião e uma estimativa inicial.</p>
+      <div class="direct">
+        <div><small>WhatsApp comercial</small><a id="wa-direct" href="#" target="_blank" rel="noopener" data-ev="whatsapp_contato">(13) 99179-8141</a></div>
+        <div><small>Escritório</small>Avenida Doutor Altino Bondesan, nº 500, Sala 103, Distrito de Eugênio de Melo, São José dos Campos - SP, CEP 12247-016</div>
+        <div><small>Parque Tecnológico</small>PIT, São José dos Campos (SP)</div>
+      </div>
+    </div>
+    <form id="lead" novalidate>
+      <label for="nome">Nome<input id="nome" name="nome" autocomplete="name" required><span class="err">Informe seu nome.</span></label>
+      <div class="row2">
+        <label for="perfil">Perfil
+          <select id="perfil" name="perfil" required>
+            <option value="">Selecione</option><option>Construtora</option><option>Incorporadora</option><option>Prefeitura / habitação social</option><option>Loteadora</option><option>Investidor / parceiro</option><option>Outro</option>
+          </select><span class="err">Escolha o seu perfil.</span>
+        </label>
+        <label for="tel">WhatsApp<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required><span class="err">Informe um WhatsApp com DDD.</span></label>
+      </div>
+      <div class="row2">
+        <label for="empresa"><span>Empresa ou órgão <i>(opcional)</i></span><input id="empresa" name="empresa" autocomplete="organization"></label>
+        <label for="cidade"><span>Cidade da obra <i>(opcional)</i></span><input id="cidade" name="cidade"></label>
+      </div>
+      <div class="row2">
+        <label for="unidades"><span>Unidades por ano <i>(opcional)</i></span>
+          <select id="unidades" name="unidades"><option value="">Selecione</option><option>1 a 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select>
+        </label>
+        <label for="prazo"><span>Início previsto <i>(opcional)</i></span>
+          <select id="prazo" name="prazo"><option value="">Selecione</option><option>Em até 3 meses</option><option>3 a 6 meses</option><option>6 a 12 meses</option><option>Ainda avaliando</option></select>
+        </label>
+      </div>
+      <button class="btn" type="submit" data-ev="lead_submit">Agendar apresentação</button>
+      <p class="form-note">Campos obrigatórios: Nome, Perfil e WhatsApp. Ao enviar, você será direcionado ao nosso WhatsApp. Seus dados estão seguros (LGPD) e serão usados apenas para esta apresentação online, onde você conhecerá nossa tecnologia atual e o novo lançamento.</p>
+      <p class="ok" id="ok" role="status">Dados preenchidos. Confirme o envio no WhatsApp.</p>
+      <!-- TODO produção: trocar o fluxo por POST no CRM (RD Station, HubSpot, Pipedrive) mantendo o evento generate_lead no GTM -->
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="assets/images/logo/logo-robo-construtor.png" alt="Robô Construtor" width="394" height="320"><strong>RAIC Builders</strong></div>
+    <div>Avenida Doutor Altino Bondesan, nº 500, Sala 103<br>Eugênio de Melo, São José dos Campos - SP<br>CEP 12247-016</div>
+    <div>(13) 99179-8141</div>
+    <p class="disc">Números de prazo e custo vêm de projetos de referência e variam conforme projeto, local e condições de obra. Imagens ilustrativas.</p>
+  </div>
+</footer>
+
+<a class="wa" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-ev="whatsapp_float">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.100c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.300Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+<div class="mbar">
+  <a class="btn" href="#contato" data-ev="cta_mobilebar">Agendar apresentação</a>
+  <a class="wa-ico" id="wa-mbar" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-ev="whatsapp_mobilebar"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.100c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.300Z"/></svg></a>
+</div>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,92 +1,68 @@
-# 🏗️ RAIC Builders — Investimento Inteligente
+# RAIC BUILDERS — Landing page do Robô Construtor
 
-Landing page de alta conversão para captação de investidores e sócios cotistas no modelo de incorporação imobiliária com inteligência artificial e robótica da **RAIC Builders**.
+Site estático (HTML5 + CSS3 + JavaScript nativo). Sem build, sem dependências de instalação.
 
----
+## Estrutura
+```
+raic-landing/
+├── index.html                 # versão em português (pt-BR): estrutura semântica, SEO e JSON-LD
+├── en/index.html              # versão em inglês adaptada ao mercado dos EUA (mesmo CSS/JS/imagens, caminhos ../)
+├── css/
+│   ├── style.css              # tokens, tipografia, componentes, seções, tema escuro
+│   ├── animations.css         # transições, hover, prefers-reduced-motion
+│   └── responsive.css         # @media (max-width) — carregar por último
+├── js/
+│   ├── landing.js             # WhatsApp, eventos dataLayer/GTM, UTM, formulário, PT/EN (CARREGADO)
+│   ├── player.js              # reservado: player de sequência 360°               (NÃO carregado)
+│   └── animations.js          # reservado: GSAP + ScrollTrigger                   (NÃO carregado)
+├── assets/
+│   ├── images/{logo,robot,hero,technology,process,applications}/
+│   └── videos/vsl/            # vazio (futuro VSL)
+├── original/raic-landing-v13-original.html   # referência intacta (somente leitura)
+└── AGENTS.md · PROJECT_CONTEXT.md · PROJECT_STATUS.md · HANDOFF_PROMPT.md · README.md
+```
+(`.gitkeep` apenas mantém as pastas vazias `technology/` e `videos/vsl/` no Git.)
 
-## 🚀 Tecnologias Utilizadas
+## Tecnologias
+HTML5, CSS3, JavaScript nativo (ES5, IIFE). Fontes: Google Fonts (Archivo, IBM Plex Sans, IBM Plex Mono).
+GSAP/ScrollTrigger: **previstos, ainda não incluídos.**
 
-### Core & Frameworks
-- **[React 19](https://react.dev/)**: Biblioteca JavaScript para interfaces modernas e dinâmicas.
-- **[TypeScript 5.8](https://www.typescriptlang.org/)**: Tipagem estática para maior segurança e previsibilidade do código.
-- **[Vite 6](https://vite.dev/)**: Bundler ultrarrápido com Hot Module Replacement (HMR).
+## Executar localmente
+Opção A — abrir `index.html` no navegador (funciona via `file://`).
+Opção B — servidor local (recomendado, simula hospedagem):
+```bash
+cd raic-landing
+python3 -m http.server 8000      # depois acesse http://localhost:8000
+```
 
-### Estilização & UI
-- **[Tailwind CSS v4](https://tailwindcss.com/)**: Framework utilitário de CSS de alta performance via `@tailwindcss/vite`.
-- **[Motion](https://motion.dev/) (Framer Motion)**: Biblioteca de animações fluidas para React.
-- **[Lucide React](https://lucide.dev/)**: Pacote moderno de ícones vetoriais.
+## Testar
+Checklist manual:
+1. Abrir em desktop e em largura de celular (DevTools → 390 px); alternar tema claro/escuro do sistema.
+2. Console sem erros; aba Network sem 404.
+3. Clicar nos CTAs (devem rolar para `#contato`) e nos cards "Quero uma proposta" (devem pré-selecionar o Perfil).
+4. Formulário: enviar vazio (3 campos marcados), com telefone curto (marca só WhatsApp) e válido (abre o WhatsApp comercial).
+5. Testar UTM: `index.html?utm_source=teste&utm_campaign=x` e verificar `dataLayer` no console (`generate_lead` leva as UTM).
+6. Comparar visualmente com `original/raic-landing-v13-original.html`; a aparência deve ser idêntica.
 
-### Inteligência Artificial & Backend Utilitário
-- **[@google/genai](https://www.npmjs.com/package/@google/genai)**: SDK oficial da API Gemini para recursos de IA generativa.
-- **Express 4**: Servidor Node.js minimalista para rotas/utilitários opcionais.
-- **Dotenv**: Gerenciamento de variáveis de ambiente.
+Validação de HTML (opcional): `npx html-validate index.html`.
 
-### Integrações & Rastreamento
-- **Google Sheets via Apps Script Webhook**: Gravação automática de leads e métricas em tempo real.
-- **UTM Tracking**: Captura automática de parâmetros de tráfego (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `referrer` e página de origem).
-- **EmailJS**: Envio opcional de notificações por e-mail diretamente pelo frontend.
+## Publicar
+Hospedagem estática (Hostinger, Netlify, Vercel, GitHub Pages, S3…): envie **toda a pasta** mantendo a estrutura (os caminhos são relativos).
+Antes de publicar: instalar o GTM (`GTM-542MMSL`, comentário no `<head>`), definir domínio/HTTPS e testar o formulário em produção.
 
----
+## Dependências externas
+- Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) — única dependência de rede.
+- WhatsApp (`api.whatsapp.com`) — destino do formulário e botões.
+- YouTube — apenas um link de reportagem (não incorpora player).
+- GTM — ainda não instalado.
 
-## 📦 Lista Completa de Dependências
+## Documentação para IAs / continuidade
+Ler nesta ordem: `AGENTS.md` → `PROJECT_CONTEXT.md` → `PROJECT_STATUS.md` → `HANDOFF_PROMPT.md`.
 
-### Dependências de Produção (`dependencies`)
-| Pacote | Versão | Função Principal |
-| :--- | :--- | :--- |
-| `react` | `^19.0.0` | Biblioteca de UI |
-| `react-dom` | `^19.0.0` | Renderizador DOM do React |
-| `vite` | `^6.2.0` | Servidor de desenvolvimento e build |
-| `@tailwindcss/vite` | `^4.1.14` | Plugin do Tailwind v4 para Vite |
-| `@vitejs/plugin-react` | `^5.0.4` | Suporte oficial ao React no Vite |
-| `motion` | `^12.23.24` | Animações fluidas de scroll e transições |
-| `lucide-react` | `^0.546.0` | Ícones modernos em SVG |
-| `@google/genai` | `^1.48.0` | SDK oficial do Google Gemini API |
-| `express` | `^4.21.2` | Servidor web |
-| `dotenv` | `^17.2.3` | Carregamento de variáveis de ambiente |
-
-### Dependências de Desenvolvimento (`devDependencies`)
-| Pacote | Versão | Função |
-| :--- | :--- | :--- |
-| `typescript` | `~5.8.2` | Compilador TypeScript |
-| `tailwindcss` | `^4.1.14` | Core do Tailwind CSS |
-| `autoprefixer` | `^10.4.21` | Prefixos automáticos de compatibilidade CSS |
-| `tsx` | `^4.21.0` | Executor TypeScript para Node.js |
-| `@types/node` | `^22.14.0` | Definições de tipo para Node.js |
-| `@types/express` | `^4.17.21` | Definições de tipo para Express |
-
----
-
-## 💻 Como Rodar o Projeto Localmente
-
-1. **Clone o repositório:**
-   ```bash
-   git clone <URL_DO_SEU_REPOSITORIO>
-   cd raic-builders---investimento-inteligente
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-
-3. **Configure as variáveis de ambiente:**
-   Crie um arquivo `.env` na raiz com base no `.env.example`:
-   ```env
-   VITE_GOOGLE_SHEETS_URL="https://script.google.com/macros/s/.../exec"
-   ```
-
-4. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-   Acesse no navegador: `http://localhost:3000`
-
-5. **Build de produção:**
-   ```bash
-   npm run build
-   ```
-
----
-
-## 📄 Licença
-Todos os direitos reservados à **RAIC Builders Construtech LTDA**.
+## Idiomas (PT e EN)
+- `index.html` = português (padrão). `en/index.html` = inglês **adaptado** ao mercado dos EUA (sq ft, sem credenciais/normas só do Brasil — ver `PROJECT_STATUS.md` seção 9).
+- Seletor **PT | EN** no header. Na 1ª visita, quem tem o **navegador em inglês** é levado a `en/index.html` (UTM e `#âncora` preservados; funciona em servidor e também abrindo o arquivo direto, `file://`); a escolha manual
+  fica salva em `localStorage.raic_lang` e tem prioridade. Rastreadores (Googlebot etc.) não são redirecionados.
+- `js/landing.js` detecta o idioma por `<html lang>` (mensagem do WhatsApp e `lang:"en"` no evento `generate_lead` só no EN).
+- **Toda alteração de texto/estrutura precisa ser feita nas duas páginas.** Ao publicar, adicionar `hreflang` com URLs absolutas (TODO no `<head>`).
+- Testar o redirecionamento: abrir com idioma do navegador em inglês (DevTools → Sensors/Locale, ou navegador em inglês) e limpar `localStorage.raic_lang`.
